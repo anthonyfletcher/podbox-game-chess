@@ -1,0 +1,35 @@
+GIMP Palette
+Name: Chess, on a screen of greys
+Columns: 16
+#
+# game.gpl in the 4G's four greys: white pieces white,
+# black ones black, the dark squares light grey.
+0 0 0	c0
+0 0 0	c1
+255 255 255	c2
+255 255 255	c3
+170 170 170	c4
+255 255 255	c5
+85 85 85	c6
+0 0 0	c7
+85 85 85	c8
+85 85 85	c9
+0 0 0	c10
+85 85 85	c11
+0 0 0	c12
+170 170 170	c13
+85 85 85	c14
+170 170 170	c15
+170 170 170	c16
+85 85 85	c17
+0 0 0	c18
+255 255 255	c19
+85 85 85	c20
+170 170 170	c21
+0 0 0	c22
+170 170 170	c23
+85 85 85	c24
+0 0 0	c25
+0 0 0	c26
+0 0 0	c27
+0 0 0	c28

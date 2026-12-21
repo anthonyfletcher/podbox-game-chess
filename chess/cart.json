@@ -1,0 +1,43 @@
+{
+  "id": "d822059f594f8b37",
+  "name": "Chess",
+  "author": "Anthony Fletcher",
+  "version": "1",
+  "help": "Play chess against the iPod. Turn the wheel to choose a piece and press Select, then turn it to choose where it goes and press Select again. Prev puts the piece back. Next moves to the list of moves, where the wheel scrolls; Next again goes back to the board. Higher levels play better and think for longer; how long depends on the iPod and on what is playing.",
+  "rate": 33,
+  "options": [
+    {
+      "name": "level",
+      "title": "Level",
+      "type": "choice",
+      "choices": ["1 Beginner", "2 Novice", "3 Casual", "4 Club", "5 Strong", "6 Expert", "7 Master", "8 Patient"],
+      "default": 2,
+      "help": "How hard the iPod tries. Each level looks at about three times as many positions as the one before, so it plays better and takes longer. Level 5 takes about eight seconds a move on an iPod Classic, and about half a minute on an iPod Video playing music."
+    },
+    {
+      "name": "side",
+      "title": "Play As",
+      "type": "choice",
+      "choices": ["White", "Black", "Take Turns"],
+      "default": 0,
+      "help": "Your colour in a new game. Take Turns swaps colours each game. White moves first."
+    },
+    {
+      "name": "ponder",
+      "title": "Think on Your Time",
+      "type": "onoff",
+      "default": true,
+      "help": "The iPod guesses your move and starts its reply while you think. When it guesses right it answers sooner. Uses more battery."
+    }
+  ],
+  "achievements": [
+    { "name": "level1", "title": "Beat level 1", "text": "Win a game at level 1" },
+    { "name": "level2", "title": "Beat level 2", "text": "Win a game at level 2" },
+    { "name": "level3", "title": "Beat level 3", "text": "Win a game at level 3" },
+    { "name": "level4", "title": "Beat level 4", "text": "Win a game at level 4" },
+    { "name": "level5", "title": "Beat level 5", "text": "Win a game at level 5" },
+    { "name": "level6", "title": "Beat level 6", "text": "Win a game at level 6" },
+    { "name": "level7", "title": "Beat level 7", "text": "Win a game at level 7" },
+    { "name": "level8", "title": "Beat level 8", "text": "Win a game at level 8" }
+  ]
+}

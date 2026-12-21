@@ -1,0 +1,38 @@
+
+// The robot player: random (the engine's guess half the time), or with
+// ROBOTLEVEL >= 0 the engine itself at that level.
+var ROBOTLEVEL = -1;
+var robotwait = 0, robotgames = 0, hits = 0, misses = 0, robotmoves = 0;
+var robotthinking = 0;
+
+function playerinput() {
+    if (robotthinking) {
+        if (!chess.run(40000)) return;
+        robotthinking = 0;
+        playermove(chess.bestmove);
+        return;
+    }
+    if (++robotwait < 20) return;
+    robotwait = 0;
+    robotmoves++;
+    if (ROBOTLEVEL < 0 && robotmoves % 23 == 0 && chess.root >= 2) { printh("take back at " + chess.root); takeback(); return; }
+    var m;
+    if (ROBOTLEVEL >= 0) {
+        stopsearch();
+        chess.think(chess.LEVELS[ROBOTLEVEL]);
+        robotthinking = 1;
+        return;
+    }
+    if (pondering && rnd(2) == 0) { m = guess; hits++; }
+    else { m = LEG[rnd(nleg)]; if (pondering) { if (m == guess) hits++; else misses++; } }
+    playermove(m);
+}
+
+// The board shown must be the game's whenever no search holds the board.
+function robotcheck() {
+    if (chess.searching || pondering) { printh("BAD beginturn during a search"); return; }
+    for (var i = 0; i < 208; i++) {
+        if (DISP[i] != chess.B[i]) { printh("BAD DISP differs at " + i + " root " + chess.root); return; }
+    }
+    if (nsan != chess.root || book.nplayed != chess.root) printh("BAD SAN " + nsan + " book " + book.nplayed + " root " + chess.root);
+}
